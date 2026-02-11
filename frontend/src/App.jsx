@@ -4,7 +4,7 @@ function App() {
   const [backendStatus, setBackendStatus] = useState(null);
 
   useEffect(() => {
-    fetch('http://localhost:3001/health')
+    fetch('http://localhost:4502/health')
       .then(res => res.json())
       .then(data => setBackendStatus(data))
       .catch(err => console.error('Backend connection error:', err));
