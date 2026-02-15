@@ -1,0 +1,32 @@
+# Progress Log
+Run: ad035eb3-c563-43d0-a141-3bdc6e760164
+Task: VeriSentez – Akıllı Log Analiz Paneli
+Started: 2026-02-11 11:22
+
+## Codebase Patterns
+- **Tech stack**: Node.js/Express backend, React (Vite) frontend, SQLite DB planned
+- **Project structure**: Separate `backend/` and `frontend/` directories
+- **Testing**: Uses `node:test` built-in test runner (node --test)
+- **Backend**: Express server on port 3001, uses ES modules (type: module)
+- **Frontend**: Vite dev server on port 5173, React 18
+- **Docker**: docker-compose.yml orchestrates both services with volume mounts for hot reload
+- **Tests location**: Root-level `test/` for integration, `backend/test/` for backend-specific
+
+---
+
+## 2026-02-11 11:22 - US-001: Project Initialization & Docker Setup
+- Initialized empty repo with full project structure
+- Created docker-compose.yml with backend (port 3001) and frontend (port 5173) services
+- Set up Node.js/Express backend with health check endpoint at /health
+- Set up React frontend with Vite, basic App component that checks backend connectivity
+- Created Dockerfiles for both services using node:20-alpine base
+- Added .gitignore for common Node.js artifacts
+- Wrote tests verifying docker-compose structure, directory structure, and required files
+- All tests pass (8/8 passing)
+- **Files changed**: docker-compose.yml, backend/{Dockerfile,package.json,src/server.js,test/setup.test.js}, frontend/{Dockerfile,package.json,index.html,vite.config.js,src/{main.jsx,App.jsx,index.css}}, test/docker-setup.test.js, README.md, .gitignore
+- **Learnings**: 
+  - Empty repo initialization requires git config setup before first commit
+  - node --test requires full glob pattern (*.test.js) when running from directory
+  - Vite needs --host flag and host: '0.0.0.0' in config for Docker container access
+- Commit: 13a83e5 "feat: US-001 - Project Initialization & Docker Setup"
+---
